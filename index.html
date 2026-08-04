@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PitchPilot AI - Startup Idea Evaluator & Pitch Coach</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Validate your startup idea, analyze feasibility, generate detailed target customer personas, prioritize MVP features, and craft a 3-minute pitch script with PitchPilot AI.">
+  <meta name="keywords" content="startup validator, pitch coach, MVP planner, student startup, AI startup mentor, Gemini">
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <!-- Main Grid Dashboard Layout -->
+  <div class="app-container" id="app">
+    
+    <!-- LEFT SIDEBAR: Settings & History -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="logo-area">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span class="logo-text">PitchPilot<span class="purple-tint">.AI</span></span>
+        </div>
+        <p class="logo-sub">From Idea to Investor-Ready Pitch</p>
+      </div>
+      
+      <!-- API Key Setup -->
+      <div class="sidebar-section">
+        <button class="section-toggle" id="apiKeyToggle">
+          <span class="toggle-title">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            API Configurations
+          </span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="collapsible-content active" id="apiKeyContent">
+          <div class="input-group">
+            <label for="apiKeyInput">Gemini API Key</label>
+            <input type="password" id="apiKeyInput" placeholder="Enter key (leave blank for simulator)" autocomplete="off">
+            <p class="input-helper">Leaving this empty uses our highly customized **Heuristic Simulator** for offline evaluation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Sessions & Projects -->
+      <div class="sidebar-section flex-grow">
+        <div class="section-header-row">
+          <span class="section-title">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <folder-icon><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></folder-icon>
+            </svg>
+            My Projects
+          </span>
+          <button id="btnNewProject" title="Create New Project" class="icon-btn-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="project-list" id="projectList">
+          <!-- Populated by JS -->
+          <div class="project-item active">
+            <span class="proj-name">Current Evaluation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iterations / Revision History -->
+      <div class="sidebar-section">
+        <span class="section-title">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Iteration History
+        </span>
+        <div class="iteration-list" id="iterationList">
+          <!-- Populated by JS -->
+          <p class="empty-list-msg">No revisions recorded yet. Submit your canvas to log iterations.</p>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="status-indicator online">
+          <span class="status-dot"></span>
+          <span class="status-mode" id="apiStatusMode">Heuristic Simulator Mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER PANEL: Step Wizard Flow -->
+    <main class="app-main">
+      
+      <!-- Top Wizard Progress Bar -->
+      <header class="wizard-header">
+        <div class="wizard-steps" id="wizardSteps">
+          <div class="wizard-step active" data-step="0">
+            <div class="step-circle">1</div>
+            <span class="step-label">Canvas Form</span>
+          </div>
+          <div class="wizard-step" data-step="1">
+            <div class="step-circle">2</div>
+            <span class="step-label">Mentor Chat</span>
+          </div>
+          <div class="wizard-step" data-step="2">
+            <div class="step-circle">3</div>
+            <span class="step-label">Feasibility</span>
+          </div>
+          <div class="wizard-step" data-step="3">
+            <div class="step-circle">4</div>
+            <span class="step-label">Personas</span>
+          </div>
+          <div class="wizard-step" data-step="4">
+            <div class="step-circle">5</div>
+            <span class="step-label">MVP features</span>
+          </div>
+          <div class="wizard-step" data-step="5">
+            <div class="step-circle">6</div>
+            <span class="step-label">Pitch Script</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Step View Container -->
+      <section class="wizard-content" id="wizardContent">
+        
+        <!-- STEP 0: Canvas Form -->
+        <div class="step-panel active" id="step0Panel">
+          <div class="panel-header">
+            <h2>Define Your Startup Canvas</h2>
+            <p>Flesh out the basic building blocks of your business concept to begin your evaluation.</p>
+          </div>
+          
+          <form class="canvas-form" id="canvasForm" novalidate>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="startupName">Startup Name <span class="required">*</span></label>
+                <input type="text" id="startupName" placeholder="e.g. CampusCart" required>
+                <span class="validation-msg">Startup Name is required.</span>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="input-group">
+                <label for="problem">The Problem <span class="required">*</span></label>
+                <textarea id="problem" rows="3" placeholder="What core problem are you solving? e.g. College students struggle to get healthy food during late-night study sessions because campus dining is closed and external apps have high fees." required></textarea>
+                <span class="validation-msg">Please describe the problem you are solving.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="targetUser">Target User <span class="required">*</span></label>
+                <input type="text" id="targetUser" placeholder="Who experiences this problem? e.g. University students staying up late in dorms and campus libraries" required>
+                <span class="validation-msg">Please specify your target user.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="solution">The Solution <span class="required">*</span></label>
+                <textarea id="solution" rows="3" placeholder="How does your product solve this problem? e.g. A peer-to-peer food delivery app specifically for campus, allowing students in dorms to earn money by delivering food to classmates from late-night spots." required></textarea>
+                <span class="validation-msg">Please outline your proposed solution.</span>
+              </div>
+            </div>
+
+            <div class="form-row grid-2">
+              <div class="input-group">
+                <label for="uvp">Unique Value Proposition (UVP) <span class="required">*</span></label>
+                <textarea id="uvp" rows="2" placeholder="Why are you better than alternatives? e.g. 50% cheaper delivery fees than DoorDash, and delivery straight to library desks." required></textarea>
+                <span class="validation-msg">Please detail your UVP.</span>
+              </div>
+              <div class="input-group">
+                <label for="businessModel">Business Model <span class="required">*</span></label>
+                <textarea id="businessModel" rows="2" placeholder="How will you generate revenue? e.g. We charge a flat 10% commission on every order plus a small transaction processing fee." required></textarea>
+                <span class="validation-msg">Please clarify your business model.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 1: Socratic Mentor Chat -->
+        <div class="step-panel" id="step1Panel">
+          <div class="panel-header">
+            <h2>Chat with Professor Serenity</h2>
+            <p>Bounce ideas, explore suggestions, and answer clarifying questions to sharpen your model before finalizing your report.</p>
+          </div>
+          <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+              <!-- Simulated welcome message -->
+              <div class="chat-bubble assistant">
+                <div class="bubble-avatar">🎓</div>
+                <div class="bubble-content-wrapper">
+                  <div class="bubble-sender">Professor Serenity</div>
+                  <div class="bubble-text">Hello! I am your virtual startup mentor. Enter your canvas details on the previous step, and we can discuss how to sharpen your business model, customer persona, or MVP! What is the biggest question mark on your mind right now?</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="chat-input-area">
+              <input type="text" id="chatInput" placeholder="Ask Professor Serenity about pricing, channels, or MVP features..." disabled>
+              <button id="btnSendChat" class="btn-primary" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="send-icon">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Feasibility Scoring Details -->
+        <div class="step-panel" id="step2Panel">
+          <div class="panel-header">
+            <h2>Feasibility Deep Dive</h2>
+            <p>Critical breakdown of your concept's potential and clear pathways to increase your score.</p>
+          </div>
+          <div class="feasibility-focused-view" id="feasibilityDetailsArea">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- STEP 3: Customer Personas Details -->
+        <div class="step-panel" id="step3Panel">
+          <div class="panel-header">
+            <h2>Early Adopter Personas</h2>
+            <p>Detailed analysis of your core segments, their daily behaviors, and the channels to reach them.</p>
+          </div>
+          <div class="personas-focused-view" id="personasDetailsArea">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- STEP 4: MVP Planner Details -->
+        <div class="step-panel" id="step4Panel">
+          <div class="panel-header">
+            <h2>MVP Feature Board & Tech Stack</h2>
+            <p>Priority roadmap split by value-to-effort and recommended developer toolset to deploy quickly.</p>
+          </div>
+          <div class="mvp-focused-view" id="mvpDetailsArea">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- STEP 5: Pitch Script Details -->
+        <div class="step-panel" id="step5Panel">
+          <div class="panel-header">
+            <h2>Pitch Presentation & Script</h2>
+            <p>A ready-to-use 3-minute script, professional slide structures, and pitch-day instructions.</p>
+          </div>
+          <div class="pitch-focused-view" id="pitchDetailsArea">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Wizards Control Footer -->
+      <footer class="wizard-footer-nav">
+        <button id="btnBack" class="btn-secondary" disabled>
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Back
+        </button>
+        <button id="btnNext" class="btn-primary">
+          Next Step
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </footer>
+    </main>
+
+    <!-- RIGHT PANEL: Live Generated Reports & Dashboard -->
+    <aside class="app-dashboard">
+      <div class="dashboard-header">
+        <h3 class="dashboard-title">Live Evaluation</h3>
+        <div class="export-options">
+          <button class="export-btn" id="btnExportText" title="Export as Plain Text" disabled>
+            <svg class="export-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+            TEXT
+          </button>
+          <button class="export-btn" id="btnExportPDF" title="Download Print-Friendly PDF" disabled>
+            <svg class="export-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2m-12 0v5h12v-5"/>
+            </svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-scrollable-content" id="dashboardReportContent">
+        
+        <!-- Welcome Box -->
+        <div class="welcome-box" id="dashboardWelcomeBox">
+          <div class="welcome-badge">💡 Welcome</div>
+          <h4>Ready to analyze your idea</h4>
+          <p>Fill out the Canvas Form and submit to build initial scores, customer profiles, product priorities, and your startup pitch script.</p>
+        </div>
+
+        <!-- REPORT 1: Strengths & Weaknesses (Form Assessment) -->
+        <div class="report-card collapsed" id="cardAssessment">
+          <div class="card-header">
+            <h4>1. Strengths & Weaknesses</h4>
+            <span class="card-status-dot"></span>
+          </div>
+          <div class="card-body">
+            <div class="assessment-intro" id="reportAssessmentText">Processing...</div>
+            <div class="sw-lists">
+              <div class="sw-column">
+                <h5 class="sw-title strengths">Strengths</h5>
+                <ul id="reportStrengthsList"></ul>
+              </div>
+              <div class="sw-column">
+                <h5 class="sw-title weaknesses">Risks & Weaknesses</h5>
+                <ul id="reportWeaknessesList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT 2: Feasibility Scores -->
+        <div class="report-card collapsed" id="cardFeasibility">
+          <div class="card-header">
+            <h4>2. Feasibility Breakdown</h4>
+            <span class="card-status-dot"></span>
+          </div>
+          <div class="card-body">
+            <div class="score-summary">
+              <div class="score-circle-outer">
+                <div class="score-circle-inner">
+                  <span class="overall-score-num" id="reportOverallScore">-.-</span>
+                  <span class="overall-score-lbl">OVERALL</span>
+                </div>
+              </div>
+              <div class="score-label-details">
+                <h5 id="reportOverallVerdict">Pending evaluation</h5>
+                <p>Calculated average of five feasibility metrics.</p>
+              </div>
+            </div>
+            
+            <div class="metrics-list">
+              <div class="metric-row">
+                <div class="metric-meta">
+                  <span>Problem-Solution Fit</span>
+                  <span id="scoreValFit" class="metric-score">-</span>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="scoreBarFit" style="width: 0%"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-meta">
+                  <span>Market Size Potential</span>
+                  <span id="scoreValMarket" class="metric-score">-</span>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="scoreBarMarket" style="width: 0%"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-meta">
+                  <span>Competitive Advantage</span>
+                  <span id="scoreValComp" class="metric-score">-</span>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="scoreBarComp" style="width: 0%"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-meta">
+                  <span>Technical Feasibility</span>
+                  <span id="scoreValTech" class="metric-score">-</span>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="scoreBarTech" style="width: 0%"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-meta">
+                  <span>Team Capability Match</span>
+                  <span id="scoreValTeam" class="metric-score">-</span>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="scoreBarTeam" style="width: 0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT 3: Customer Personas -->
+        <div class="report-card collapsed" id="cardPersonas">
+          <div class="card-header">
+            <h4>3. Target Customer Personas</h4>
+            <span class="card-status-dot"></span>
+          </div>
+          <div class="card-body">
+            <div class="persona-cards-container" id="reportPersonasContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT 4: MVP Feature Suggester -->
+        <div class="report-card collapsed" id="cardMVP">
+          <div class="card-header">
+            <h4>4. MVP Feature Suggestions</h4>
+            <span class="card-status-dot"></span>
+          </div>
+          <div class="card-body">
+            <div class="mvp-summary" id="reportMVPContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT 5: Pitch Script -->
+        <div class="report-card collapsed" id="cardPitch">
+          <div class="card-header">
+            <h4>5. Pitch Script & Slides</h4>
+            <span class="card-status-dot"></span>
+          </div>
+          <div class="card-body">
+            <div class="pitch-summary" id="reportPitchContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- JS Code -->
+  <script src="js/app.js"></script>
+</body>
+</html>

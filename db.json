@@ -1,0 +1,304 @@
+{
+  "sessions": {
+    "test-verification-session": {
+      "id": "test-verification-session",
+      "createdAt": "2026-06-07T15:44:27.439Z",
+      "updatedAt": "2026-06-23T17:22:34.000Z",
+      "currentStep": 0,
+      "idea": {
+        "startupName": "CampusBites",
+        "problem": "Students get hungry late at night and campus dining is closed.",
+        "targetUser": "College students living in campus dorms",
+        "solution": "A peer-to-peer campus delivery app run by students.",
+        "uvp": "Delivers food straight to your dorm room door in under 15 minutes.",
+        "businessModel": "Flat 10% delivery surcharge."
+      },
+      "chatHistory": [
+        {
+          "role": "user",
+          "content": "I am worried about food safety laws on campus. How should I address this?",
+          "timestamp": "2026-06-07T15:44:27.489Z"
+        },
+        {
+          "role": "assistant",
+          "content": "That's a very interesting point about **CampusBites**. Let's think about how that affects your target audience (**College students living in campus dorms**). If you want to refine your inputs, you can edit the idea details directly in the form at Step 1, or tell me more about your thoughts and I will help you formulate them! What aspect of the business should we double-click on next?",
+          "timestamp": "2026-06-07T15:44:27.489Z"
+        },
+        {
+          "role": "user",
+          "content": "about pricing",
+          "timestamp": "2026-06-07T15:57:54.894Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Monetization is key for **CampusBites**. Given your target audience of **College students living in campus dorms**, standard subscription rates might feel high. Have you considered:\n    1. **Freemium tier**: Offer core tools for free, charge a small fee for premium upgrades or convenience.\n    2. **Micro-transactions**: Charge a tiny commission per transaction (great for marketplaces or delivery).\n    3. **Sponsorships/Partnerships**: Partner with local vendors who want access to your audience.\n    \n    Which of these feels most aligned with your operation?",
+          "timestamp": "2026-06-07T15:57:54.894Z"
+        },
+        {
+          "role": "user",
+          "content": "what challenges i might face",
+          "timestamp": "2026-06-23T17:19:01.353Z"
+        },
+        {
+          "role": "assistant",
+          "content": "That's a very interesting point about **CampusBites**. Let's think about how that affects your target audience (**College students living in campus dorms**). If you want to refine your inputs, you can edit the idea details directly in the form at Step 1, or tell me more about your thoughts and I will help you formulate them! What aspect of the business should we double-click on next?",
+          "timestamp": "2026-06-23T17:19:01.354Z"
+        }
+      ],
+      "evaluation": {
+        "assessment": "Initial evaluation of CampusBites reveals a strong localized demand. On-demand campus/community logistics tap into dense, high-frequency user groups with unique localized pain points (e.g. delivery to specific dorms or classrooms). The main hurdle is operational efficiency and managing unit economics on low-margin services.",
+        "strengths": [
+          "High density of target users on campus simplifies marketing.",
+          "High frequency of use drives strong customer retention.",
+          "Solves an immediate, acute convenience problem."
+        ],
+        "weaknesses": [
+          "Highly seasonal demand (drops significantly during summer/winter breaks).",
+          "Thin margins require highly optimized driver logistics.",
+          "Intense competition from established giants (UberEats, DoorDash)."
+        ]
+      },
+      "feasibility": {
+        "scores": {
+          "problemSolutionFit": 9,
+          "marketSize": 8,
+          "competitiveAdv": 5,
+          "techFeasibility": 6,
+          "teamCapability": 7,
+          "overall": 7
+        },
+        "breakdown": {
+          "problemSolutionFit": "The solution directly addresses an acute pain point. Users have this problem frequently, making the value proposition immediate.",
+          "marketSize": "The immediate addressable market is solid, though expansion is required to achieve venture scale.",
+          "competitiveAdv": "You have some differentiation, but competitors can copy features easily. You need to build community or data network effects.",
+          "techFeasibility": "The core MVP is fully buildable with modern no-code tools or simple web frameworks; no advanced technical breakthroughs required.",
+          "teamCapability": "Your student profile fits the user base perfectly (great empathy), but you may need to recruit specialized technical or sales talent."
+        },
+        "suggestions": [
+          "Conduct pre-sales/signups to measure transaction intent.",
+          "Identify high-value corporate or power-user tiers.",
+          "Create a community loop or a database model that increases in value the more people use it.",
+          "Simplify the MVP: cut features requiring real-time syncing or custom AI models, and use manual integrations first.",
+          "Find a technical co-founder or advisor who has built similar applications."
+        ]
+      },
+      "personas": [
+        {
+          "name": "Alex \"Hungry & Hurried\" Rivera",
+          "avatar": "🍔",
+          "quote": "\"I have 15 minutes between lectures and the lines at the cafeteria are 20 minutes long. I just want food delivered directly to my study block.\"",
+          "segment": "Time-Crunched College Students",
+          "demographics": {
+            "age": "20",
+            "occupation": "Undergraduate Student (Biology)",
+            "income": "$400/month (Part-time)",
+            "location": "University Campus"
+          },
+          "psychographics": {
+            "values": "Convenience, speed, budget-conscious",
+            "hobbies": "Gaming, studying, group projects"
+          },
+          "painPoints": [
+            "Cannot leave study spot because of exams.",
+            "Cafeteria lines are too slow.",
+            "Major food delivery apps charge massive service fees."
+          ],
+          "goals": [
+            "Get affordable food fast.",
+            "Maximize study and lecture attendance.",
+            "Save money on delivery."
+          ],
+          "behaviors": [
+            "Orders takeout 3-4 times a week.",
+            "Constantly checks phone for delivery tracking.",
+            "Uses discount codes."
+          ],
+          "channels": [
+            "Instagram",
+            "TikTok",
+            "Word of mouth",
+            "Campus Discord servers"
+          ]
+        },
+        {
+          "name": "Professor Marcus Sterling",
+          "avatar": "☕",
+          "quote": "\"I teach three classes back-to-back and don't have time to walk across campus to get my premium coffee. I'd pay extra to have it waiting on my desk.\"",
+          "segment": "Busy Campus Staff & Faculty",
+          "demographics": {
+            "age": "45",
+            "occupation": "Associate Professor",
+            "income": "$85,000/year",
+            "location": "University Admin Building"
+          },
+          "psychographics": {
+            "values": "Quality, reliability, professional efficiency",
+            "hobbies": "Reading, researching, traveling"
+          },
+          "painPoints": [
+            "Short breaks between lectures.",
+            "Cafeteria coffee quality is poor.",
+            "Dislikes complex mobile setups."
+          ],
+          "goals": [
+            "Reliable, prompt delivery to specific lecture halls.",
+            "Premium quality food and drinks.",
+            "Simple corporate expense receipts."
+          ],
+          "behaviors": [
+            "Buys coffee twice daily.",
+            "Appreciates premium service and polite drivers.",
+            "Prefers web interfaces over installing another app."
+          ],
+          "channels": [
+            "Email newsletters",
+            "Campus portals",
+            "Colleague recommendations"
+          ]
+        }
+      ],
+      "mvp": {
+        "mustHave": [
+          {
+            "name": "Simple Web Ordering Form",
+            "desc": "Allows users to input delivery location, choose food options, and enter contact details.",
+            "value": "High",
+            "effort": "Low"
+          },
+          {
+            "name": "Manual Order Dispatch & Chat",
+            "desc": "Use WhatsApp or SMS to coordinate between buyers and student delivery runners.",
+            "value": "High",
+            "effort": "Low"
+          },
+          {
+            "name": "Basic Payment Link Integration",
+            "desc": "Support UPI/Stripe/Venmo links for manual payment confirmation.",
+            "value": "High",
+            "effort": "Low"
+          }
+        ],
+        "shouldHave": [
+          {
+            "name": "Live ETA SMS Updates",
+            "desc": "Automated text alerts sent to the customer when the runner picks up food.",
+            "value": "High",
+            "effort": "Medium"
+          },
+          {
+            "name": "Runner Dashboard",
+            "desc": "A simple mobile portal for delivery runners to view, accept, and complete jobs.",
+            "value": "Medium",
+            "effort": "Medium"
+          }
+        ],
+        "couldHave": [
+          {
+            "name": "In-app Real-time Map Tracking",
+            "desc": "Full GPS tracking of drivers on a map interface.",
+            "value": "Medium",
+            "effort": "High"
+          },
+          {
+            "name": "Group Discount Checkout",
+            "desc": "Split delivery costs among dorm mates ordering from the same restaurant.",
+            "value": "High",
+            "effort": "High"
+          }
+        ],
+        "techStack": {
+          "frontend": "HTML5, Tailwind CSS, Vanilla JS (compiled via Vite) for a lightweight mobile web app.",
+          "backend": "Node.js + Express hosted on Render/Vercel.",
+          "database": "Supabase (PostgreSQL) for user data and active orders.",
+          "services": "Twilio API for SMS notifications, Stripe/Venmo for payment processing."
+        }
+      },
+      "pitch": {
+        "script": "Hello everyone! Imagine you are a College students living in campus dorm. You're going about your day when suddenly you run into a massive frustration: Students get hungry late at night and campus dining is closed.. It's stressful, wastes precious hours, and there's no good solution. Current alternatives are outdated or way too expensive. \n\nThat is why we built CampusBites. CampusBites is A peer-to-peer campus delivery app run by students.. What makes us truly unique is our value proposition: Delivers food straight to your dorm room door in under 15 minutes..\n\nLet's talk about the opportunity. There are thousands of College students living in campus dorms in our target launch area alone. By capturing just 5% of this beachhead market, we unlock a massive initial opportunity. Our business model is simple and sustainable: we run a Flat 10% delivery surcharge.. This aligns our revenue directly with user satisfaction.\n\nOur team possesses the perfect mix of domain empathy and technical skill to pull this off. We are launching our MVP next month, and today we are asking for your advice, support, and connections to help us reach our first 100 beta testers. Thank you!",
+        "slides": [
+          {
+            "slideNum": 1,
+            "title": "Title & Hook",
+            "visual": "Clean, stunning visual of CampusBites's logo with a tagline highlighting its unique value: \"Delivers food straight to your dorm room door in under 15 mi\"",
+            "notes": "Introduce myself, the name of the startup, and immediately transition into the student story."
+          },
+          {
+            "slideNum": 2,
+            "title": "The Problem",
+            "visual": "Contrast graphic showing the chaotic, frustrating reality of: \"Students get hungry late at night and campus dining is closed.\"",
+            "notes": "Make the problem personal. Use a short anecdote that the audience can instantly relate to."
+          },
+          {
+            "slideNum": 3,
+            "title": "The Solution",
+            "visual": "Product mockups showing a simple, elegant UI of CampusBites in action solving the exact pain point.",
+            "notes": "Show, don't just tell. Walk through the main feature and show how friction disappears."
+          },
+          {
+            "slideNum": 4,
+            "title": "Market Opportunity",
+            "visual": "Market sizing chart: TAM (Total Market), SAM (Serviceable Market), and SOM (our Beachhead student community).",
+            "notes": "Demonstrate that this is a large, reachable audience. Explain why our initial focus is this specific niche."
+          },
+          {
+            "slideNum": 5,
+            "title": "Business Model",
+            "visual": "Simple flowchart showing how value flows and how we charge: \"Flat 10% delivery surcharge.\"",
+            "notes": "Explain the pricing structure clearly. Show how we acquire customers cheaply and make revenue."
+          },
+          {
+            "slideNum": 6,
+            "title": "The Ask & Next Steps",
+            "visual": "Launch roadmap showing beta release timeline next month and clear contact info.",
+            "notes": "State exactly what we need: beta signups, expert advisors, or developer talent. Invite them to join us."
+          }
+        ],
+        "tips": [
+          "Hook the audience in the first 15 seconds. Don't start with long introductions; start with the problem.",
+          "Show physical or digital mockups. Investors want to see that you've moved beyond just thinking about an idea.",
+          "Keep slides text-light. Use big fonts and diagrams; let the slides support you, not replace you."
+        ],
+        "mistakes": [
+          "Reading from the slides. Use them only as visual cues.",
+          "Overcomplicating the business model. Keep it simple (e.g., standard fee or monthly subscription).",
+          "Ignoring competition. Acknowledge alternatives but clearly state why your solution is faster, cheaper, or better."
+        ]
+      },
+      "iterations": [
+        {
+          "timestamp": "2026-06-07T15:44:27.467Z",
+          "idea": {
+            "startupName": "CampusBites",
+            "problem": "Students get hungry late at night and campus dining is closed.",
+            "targetUser": "College students living in campus dorms",
+            "solution": "A peer-to-peer campus delivery app run by students.",
+            "uvp": "Delivers food straight to your dorm room door in under 15 minutes.",
+            "businessModel": "Flat 10% delivery surcharge."
+          },
+          "evaluationSummary": "Initial evaluation of CampusBites reveals a strong localized demand. On-demand campus/community logistics tap into dense, high-frequency user groups with unique localized pain points (e.g. delivery to specific dorms or classrooms). The main hurdle is operational efficiency and managing unit economics on low-margin services."
+        }
+      ]
+    },
+    "session_hrjxjafhe": {
+      "id": "session_hrjxjafhe",
+      "createdAt": "2026-06-14T09:52:52.245Z",
+      "updatedAt": "2026-06-14T09:52:52.245Z",
+      "currentStep": 0,
+      "idea": {
+        "startupName": "",
+        "problem": "",
+        "targetUser": "",
+        "solution": "",
+        "uvp": "",
+        "businessModel": ""
+      },
+      "chatHistory": [],
+      "evaluation": null,
+      "feasibility": null,
+      "personas": null,
+      "mvp": null,
+      "pitch": null,
+      "iterations": []
+    }
+  }
+}

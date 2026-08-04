@@ -1,0 +1,16 @@
+{
+  "name": "startup-idea-evaluator",
+  "version": "1.0.0",
+  "description": "Agentic Mini Startup Idea Evaluator & Pitch Coach",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "@google/generative-ai": "^0.13.0"
+  }
+}
